@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.video_board.controller.DashboardController"
+            prefHeight="800.0" prefWidth="1200.0">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: #2196F3; -fx-padding: 20;">
+            <Label fx:id="welcomeLabel"
+                   text="Xin chào!"
+                   style="-fx-font-size: 18; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="logoutButton"
+                    text="Đăng xuất"
+                    onAction="#handleLogout"
+                    style="-fx-background-color: white; -fx-text-fill: #2196F3;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding: 40;">
+
+            <HBox spacing="20" alignment="CENTER">
+                <Button fx:id="createMeetingButton"
+                        text="➕ Tạo phòng họp mới"
+                        onAction="#handleCreateMeeting"
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 16; -fx-pref-width: 200; -fx-pref-height: 50;"/>
+
+                <Button fx:id="joinMeetingButton"
+                        text="🔗 Tham gia phòng họp"
+                        onAction="#handleJoinMeeting"
+                        style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-font-size: 16; -fx-pref-width: 200; -fx-pref-height: 50;"/>
+            </HBox>
+
+            <VBox spacing="10">
+                <Label text="Phòng họp của bạn"
+                       style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+                <ListView fx:id="meetingListView"
+                          prefHeight="500"/>
+            </VBox>
+
+        </VBox>
+    </center>
+</BorderPane>
